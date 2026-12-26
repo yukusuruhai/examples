@@ -1,5 +1,5 @@
-# Modul 07: Starter Kit Bongkar MCP dari Nol 🌱
+# Modul #07: Starter Kit MCP 30 Menit (Rangkuman Fondasi #01–#06)
 
-Rangkuman langkah demi langkah dari Modul 01 hingga Modul 06 agar kamu bisa langsung praktik mandiri dalam 30 menit.
+Peta praktik 30 menit untuk menyusun workflow MCP lokal pertamamu—mulai dari menyiapkan folder aman, menyalakan server read-only, hingga menguji prompt anti-halusinasi.
 
-Lihat `panduan-30-menit-mcp.md` untuk memulai 🌱
+Lihat `panduan-30-menit-mcp.md` untuk panduan langkah demi langkah.

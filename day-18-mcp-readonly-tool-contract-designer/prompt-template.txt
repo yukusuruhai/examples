@@ -1,16 +1,17 @@
-Aku sedang membangun MCP server lokal (TypeScript, @modelcontextprotocol/sdk, zod, vitest).
+Aku sedang membangun custom MCP server lokal (TypeScript, `@modelcontextprotocol/sdk`, Zod, Vitest) untuk kebutuhan production read-only.
 
-Sumber data: [SUMBER_DATA]
-Kolom/struktur data: [STRUKTUR_DATA]
-Pertanyaan yang perlu dijawab agen: [KEBUTUHAN_AGEN]
-Direktori data yang diizinkan: [DIREKTORI_DATA]
+Spesifikasi:
+- Sumber data: [SUMBER_DATA]
+- Schema / kolom data: [STRUKTUR_DATA]
+- Pertanyaan yang perlu dijawab agent: [KEBUTUHAN_AGENT]
+- Direktori data yang diizinkan (allowlist): [DIREKTORI_DATA]
 
-Tolong buatkan:
-1. Daftar tool minimal (read-only) beserta alasan singkat kenapa tiap tool dibutuhkan.
-2. Schema zod untuk input setiap tool: pakai enum, batas angka (min/max), dan panjang string. Dilarang memakai any.
-3. Fungsi guard path yang menolak traversal (../), symlink keluar folder, dan ekstensi di luar whitelist.
-4. Kerangka handler tool yang mengembalikan data terbatas (dengan limit) dan pesan error yang jelas.
-5. Minimal 6 kasus tes vitest: 3 input valid, 3 input jahat (path traversal, limit berlebih, nama sheet tidak dikenal).
-6. Perintah verifikasi lokal (vitest + MCP Inspector) dan checklist singkat sebelum server dipakai agen.
+Tolong hasilkan:
+1. Daftar minimal read-only tools beserta alasan singkat tiap tool (maksimal 4 tools).
+2. Zod schema untuk input setiap tool: gunakan enum, min/max numeric bounds, dan string length limit. Dilarang memakai `any`.
+3. Path guard helper yang menolak traversal (`../`), symlink keluar allowlist, dan ekstensi file di luar whitelist.
+4. Tool handler skeleton dengan bounded output limit dan structured error message.
+5. Minimal 6 Vitest test case: 3 valid input dan 3 adversarial input (path traversal, limit overflow, unknown sheet/table).
+6. Checklist verifikasi lokal (`vitest run` + MCP Inspector) sebelum server dipakai agent.
 
-Pisahkan tiap bagian dengan heading dan code block. Jaga setiap file tetap kecil dan punya satu tanggung jawab.
+Pisahkan tiap bagian dengan heading dan code block. Jaga tiap modul tetap kecil dengan satu tanggung jawab jelas.

@@ -64,8 +64,8 @@ def detect_category(sample_text: str, filename: str) -> str:
     return "Arsip_Umum"
 
 def sort_downloads_folder(folder_path: Path, is_dry_run: bool = True):
-    """Memindai dan merapikan folder dokumen."""
-    print(f"🔍 Memindai direktori: {folder_path.resolve()} (Dry-Run: {is_dry_run})")
+    """Scan dan rapikan folder dokumen secara lokal."""
+    print(f"[SCAN] Direktori: {folder_path.resolve()} (dry-run={is_dry_run})")
     
     supported_extensions = [".txt", ".md", ".pdf", ".docx", ".csv"]
     files_to_process = [
@@ -74,7 +74,7 @@ def sort_downloads_folder(folder_path: Path, is_dry_run: bool = True):
     ]
 
     if not files_to_process:
-        print("ℹ️ Tidak ditemukan file dokumen di folder ini.")
+        print("[INFO] Tidak ditemukan file dokumen di folder ini.")
         return
 
     stats = {}

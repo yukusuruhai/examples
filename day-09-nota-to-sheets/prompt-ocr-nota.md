@@ -1,31 +1,38 @@
-# 🧾 Template Prompt: Ekstraksi Nota & Kwitansi Belanja ke JSON (Day 9)
+# Template Prompt: Ekstraksi Foto Nota & Struk ke JSON (Modul #09)
 
-## Prompt Vision AI (Untuk Diunggah Bersama Foto Nota ke AI)
+Gunakan bersama foto struk/nota pada model Vision modern (aktif di mode Structured Outputs / JSON mode jika tersedia).
+
 ```text
-Lihat foto struk/nota/kwitansi pembelian yang saya lampirkan.
-Ekstraksi data transaksi ini menjadi format JSON murni tanpa pembuka/penutup markdown (```json).
+Tugas: Ekstrak data transaksi dari foto struk/nota yang dilampirkan ke dalam JSON valid sesuai schema di bawah.
 
-Format JSON yang wajib diikuti:
+Aturan ketat:
+- Hanya baca angka dan teks yang terlihat jelas di foto.
+- Jika suatu angka atau field buram, terpotong, atau tidak tercetak, isi null (dilarang menebak).
+- Jangan menghitung ulang atau mengoreksi total di dalam JSON; salin angka persis seperti tercetak, lalu set "needs_manual_check": true jika ada bagian yang ragu atau tidak jelas.
+- Output HANYA JSON valid tanpa teks pengantar.
+
+Schema JSON:
 {
-  "tanggal": "YYYY-MM-DD",
-  "nama_toko": "Nama Toko / Vendor",
+  "tanggal": "YYYY-MM-DD | null",
+  "nama_toko": "string | null",
   "kategori": "Konsumsi | Operasional | Transportasi | Logistik | Lainnya",
   "daftar_barang": [
     {
-      "nama": "Nama Item",
-      "qty": 1,
-      "harga_satuan": 0,
-      "subtotal": 0
+      "nama": "string",
+      "qty": "number | null",
+      "harga_satuan": "number | null",
+      "subtotal": "number | null"
     }
   ],
-  "pajak": 0,
-  "total_akhir": 0,
-  "metode_bayar": "CASH | QRIS | DEBIT | KREDIT | TRANSFER",
-  "nomor_struk": "Nomor Struk atau null jika tidak terbaca",
-  "keterangan": "Catatan ringkas"
+  "pajak": "number | null",
+  "total_akhir": "number | null",
+  "metode_bayar": "CASH | QRIS | DEBIT | KREDIT | TRANSFER | UNKNOWN",
+  "nomor_struk": "string | null",
+  "needs_manual_check": "boolean",
+  "catatan_ketidakjelasan": "string | null"
 }
 ```
 
-## Pro-Tip dari Kirana:
-- AI vision modern (Gemini 1.5 Flash/Pro, GPT-4o, Claude 3.5 Sonnet) sangat akurat membaca struk yang agak buram atau sedikit kusut.
-- Kirim JSON hasil ekstraksi ini ke webhook Google Apps Script (`Code.gs`) agar transaksi langsung masuk ke baris Google Sheets secara otomatis.
+## Catatan Praktik
+- Jangan pernah langsung mempercayai hasil OCR untuk uang kas tanpa rumus cek di Google Sheets (`SUM(subtotal) + pajak == total_akhir`).
+- Kirim hasil JSON yang lolos verifikasi ke webhook `Code.gs` di folder ini.

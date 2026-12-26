@@ -1,17 +1,20 @@
-Aku ingin memasang ledger aksi berantai hash untuk agent AI-ku.
+Aku ingin memasang append-only hash-chained action ledger untuk audit tool call agent AI secara lokal (tanpa dependensi cloud).
 
-Stack agent: [AGENT_STACK]
-Bahasa untuk kode: [BAHASA_KODE]
-Titik pemanggilan tool saat ini (tempel potongan kode): 
-[POTONGAN_KODE_TOOL]
-Data yang tidak boleh tercatat mentah: [DATA_SENSITIF]
+Spesifikasi:
+- Agent stack: [AGENT_STACK]
+- Bahasa pemrograman: [BAHASA_KODE]
+- Sensitive fields yang wajib di-redact sebelum ditulis ke log: [DATA_SENSITIF]
+
+<tool_call_snippet>
+[TEMPEL_POTONGAN_CODE_PEMANGGILAN_TOOL]
+</tool_call_snippet>
 
 Tolong hasilkan:
-1. Skema satu baris ledger (field, tipe, contoh), termasuk seq, timestamp ISO, tool, argumen ringkas, hasil ringkas, prev, hash.
-2. Aturan kanonikalisasi JSON supaya hash konsisten (urutan key, encoding).
-3. Fungsi pembungkus yang mencatat setiap pemanggilan tool secara append-only, beserta penyamaran data sensitif.
-4. Skrip verifikasi CLI yang membaca ledger dari baris pertama dan melaporkan seq pertama yang rantainya putus, dengan exit code non-zero jika gagal.
-5. Tiga unit test: rantai utuh, satu baris diubah, satu baris dihapus.
-6. Daftar batasan jujur dan cara menyimpan anchor hash terakhir.
+1. JSONL record schema (`seq`, `timestamp` ISO-8601, `tool`, `args_summary`, `result_summary`, `prev_hash`, `hash`) lengkap dengan tipe data dan contoh.
+2. Aturan canonical JSON serialization agar SHA-256 hash selalu deterministic lintas runtime (sorted keys, UTF-8, tanpa spasi tak perlu).
+3. Wrapper function append-only yang mencatat setiap tool call sekaligus menjalankan redaction pada sensitive fields.
+4. CLI verifier script yang memvalidasi seluruh chain dari record pertama, melaporkan `seq` pertama yang rusak, dan mengembalikan non-zero exit code saat tampered.
+5. Tiga unit test: chain valid, 1 field dimodifikasi, dan 1 baris dihapus.
+6. Batasan jujur pendekatan local hash chain + cara menyimpan external hash anchor.
 
-Jaga setiap file di bawah 300 baris dan pisahkan tanggung jawab (penulis ledger, verifikator, penyamar data).
+Jaga setiap file di bawah 300 baris dan pisahkan tanggung jawab (`writer`, `verifier`, `redactor`).

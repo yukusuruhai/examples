@@ -1,20 +1,21 @@
-Aku punya data sumber dan ringkasan buatan AI yang akan aku kirim ke [PENERIMA]. Tolong periksa setiap angka dalam ringkasan.
+Tugas: Audit setiap angka dan klaim kuantitatif di dalam <ai_summary> terhadap data asli di <source_data> sebelum dikirim ke [PENERIMA].
 
-DATA SUMBER (beserta nama sheet dan kolom):
-[DATA_SUMBER]
+Aturan ketat:
+- Perlakukan <ai_summary> sebagai draf yang belum terverifikasi dan <source_data> sebagai satu-satunya kebenaran.
+- Jangan memperbaiki angka dengan tebakan; tandai setiap ketidaksesuaian secara objektif.
 
-RINGKASAN AI YANG AKAN DIKIRIM:
-[RINGKASAN_AI]
+<source_data>
+[TEMPEL_DATA_SHEET_DENGAN_NAMA_TAB_DAN_BARIS]
+</source_data>
 
-Buat hasil dalam 3 bagian:
+<ai_summary>
+[TEMPEL_RINGKASAN_AI_YANG_AKAN_DIKIRIM]
+</ai_summary>
 
-1. TABEL VERIFIKASI
-| No | Angka di Ringkasan | Alamat Sel / Baris Sumber | Rumus (jika hitungan) | Status: COCOK / BERBEDA / TIDAK DITEMUKAN |
-
-2. CATATAN RISIKO
-Sebutkan maksimal 3 angka paling berisiko jika ditanya [PENERIMA], beserta alasannya dalam 1 kalimat.
-
-3. RINGKASAN AMAN KIRIM
-Tulis ulang ringkasan hanya dengan angka berstatus COCOK, sertakan alamat sel dalam kurung di setiap angka. Untuk angka yang dibuang, tulis '(dihapus: sumber belum jelas)'.
-
-Jangan menambah angka baru yang tidak ada di data sumber.
+Format output:
+1. TABEL VERIFIKASI:
+   | No | Angka di Ringkasan | Sumber di Sheet | Status (COCOK / BERBEDA / TIDAK DITEMUKAN) | Catatan |
+2. TIGA RISIKO TERBESAR:
+   Maksimal 3 angka paling berisiko jika ditanya [PENERIMA], beserta alasan 1 kalimat.
+3. VERSI AMAN KIRIM:
+   Tulis ulang ringkasan hanya memakai angka berstatus COCOK lengkap dengan rujukan sel dalam kurung. Untuk angka yang tidak terbukti, tandai `[DIHAPUS: SUMBER BELUM JELAS]`.

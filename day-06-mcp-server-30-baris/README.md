@@ -1,34 +1,25 @@
-# Bikin MCP Server Pertamamu dalam 30 Baris Kode (Day 6)
+# Modul #06: Minimal MCP Server dalam 30 Baris Code (TS & Python)
 
-Panduan praktis membangun server **Model Context Protocol (MCP)** sederhana untuk menghubungkan AI ke database inventori lokal.
+Contoh minimal membangun server **Model Context Protocol (MCP)** untuk menghubungkan AI ke data inventori lokal secara read-only.
 
 ## Mengapa MCP?
-Tanpa MCP, AI bekerja terisolasi dan rawan halusinasi. Dengan MCP, AI bisa memanggil fungsi lokal (`tools`) seperti mengecek stok gudang secara real-time tanpa mengekspos seluruh data ke cloud publik.
+Tanpa tool contract, AI hanya menebak stok dari memori. Dengan MCP, AI memanggil fungsi deterministic (`cek_stok_produk`) sehingga angka stok dan harga selalu berasal dari sumber data nyata.
 
 ## Cara Menjalankan
 
-### Versi TypeScript / Node.js
-1. Pasang dependensi:
-   ```bash
-   pnpm add @modelcontextprotocol/sdk
-   ```
-2. Jalankan:
-   ```bash
-   npx tsx server.ts
-   ```
+### TypeScript / Node.js
+```bash
+pnpm add @modelcontextprotocol/sdk
+npx tsx server.ts
+```
 
-### Versi Python
-1. Pasang dependensi:
-   ```bash
-   pip install mcp
-   ```
-2. Jalankan:
-   ```bash
-   python server.py
-   ```
+### Python
+```bash
+pip install mcp
+python server.py
+```
 
-### Menghubungkan ke Claude Desktop / Cursor
-Tambahkan konfigurasi berikut ke file konfigurasi Claude Desktop (`claude_desktop_config.json`):
+### Konfigurasi di Client MCP (Claude Desktop / Cursor)
 ```json
 {
   "mcpServers": {
@@ -39,4 +30,5 @@ Tambahkan konfigurasi berikut ke file konfigurasi Claude Desktop (`claude_deskto
   }
 }
 ```
-AI Anda sekarang dapat langsung menjawab pertanyaan seperti: *"Berapa stok KEMEJA-01 sekarang?"* dengan akurasi 100%.
+
+Setelah aktif, uji dengan pertanyaan: *"Berapa stok KEMEJA-01 sekarang?"*. Untuk hardening tingkat production (Zod schema validation, path guard, dan Vitest suite), lanjutkan ke Modul #18.

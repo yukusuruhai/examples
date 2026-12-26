@@ -1,10 +1,13 @@
-# Panduan 30 Menit: Menyusun Alur Kerja MCP Pertamamu 🌱
+# Panduan 30 Menit: Menyusun Workflow MCP Pertamamu
 
-## Tahap 1 (Menit 1–10): Siapkan Folder Aman
-Buat folder baru bernama `ruang-kerja-ai` di dokumen laptopmu, lalu taruh 1 file catatan rapat atau CSV stok barang contoh.
+## Tahap 1 (Menit 1–10): Siapkan Folder Terisolasi
+1. Buat folder khusus `~/ruang-kerja-ai` (jangan arahkan ke folder home atau folder yang berisi file `.env` / dokumen finansial sensitif).
+2. Letakkan 1 file latihan: catatan rapat `.txt` atau contoh tabel stok `.csv`.
 
-## Tahap 2 (Menit 11–20): Nyalakan Jembatan MCP
-Pasang konfigurasi `server-filesystem` dari Modul 02 yang hanya menunjuk ke folder `ruang-kerja-ai`.
+## Tahap 2 (Menit 11–20): Aktifkan MCP Filesystem Server
+1. Salin konfigurasi `claude_desktop_config.example.json` dari **Modul #02**.
+2. Arahkan path secara spesifik ke `~/ruang-kerja-ai` dan restart aplikasi AI desktop.
+3. Jalankan checklist keamanan dari **Modul #05** (verifikasi batas folder & read-only).
 
-## Tahap 3 (Menit 21–30): Uji dengan Prompt Anti-Halusinasi
-Minta AI merangkum isi file di folder tersebut sambil mencantumkan baris sumbernya (Modul 04). Selamat, kamu sudah beralih dari sekadar copy-paste menjadi arsitek kerja tenang! 🌱
+## Tahap 3 (Menit 21–30): Uji dengan Prompt Bersumber
+Jalankan prompt uji dari **Modul #02** atau **Modul #04** untuk meminta ringkasan isi file lengkap dengan kutipan baris sumbernya. Pastikan setiap klaim yang tidak ada di file dijawab `TIDAK TERSEDIA`.

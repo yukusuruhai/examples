@@ -1,20 +1,20 @@
-# Sortir Otomatis Folder Downloads Berdasarkan Isi Dokumen (Day 13)
+# Modul #13: Sortir Otomatis Folder Downloads (Dry-Run First)
 
-Folder `Downloads` di laptop sering kali menumpuk ratusan file dengan nama acak seperti `Scan_00129.pdf`, `Invoice_baru(1).pdf`, atau `Unduhan_final.docx`.
+Script Python deterministic untuk merapikan folder `Downloads` yang penuh file bernama acak (`Scan_00129.pdf`, `Invoice_baru(1).pdf`, `Unduhan_final.docx`) secara 100% lokal tanpa mengirim isi file ke cloud.
 
-Skrip Python ini:
-1. Membaca 50 kata pertama isi file dokumen secara lokal (tanpa mengirim isi file ke internet).
-2. Mendeteksi apakah file tersebut merupakan Faktur Pajak, Invoice tagihan, Proposal kerjasama, atau Laporan keuangan.
-3. Memindahkannya secara otomatis ke subfolder arsip yang rapi.
+## Cara Kerja
+1. Membaca 50 kata pertama isi dokumen (PDF, DOCX, TXT) secara lokal.
+2. Mengklasifikasikan dokumen (Faktur Pajak, Invoice, Proposal, Laporan) memakai keyword rules yang bisa diaudit.
+3. Default berjalan dalam mode **dry-run** agar kita bisa memverifikasi rencana pemindahan sebelum file benar-benar dipindah.
 
-## Cara Menggunakan:
+## Cara Menjalankan
 ```bash
-# 1. Mode Simulasi (Dry-Run aman, tidak memindahkan file)
+# 1. Simulasi aman (dry-run, tidak memindahkan file)
 python sort_downloads.py
 
-# 2. Mode Eksekusi Nyata
+# 2. Eksekusi nyata setelah hasil dry-run dicek
 python sort_downloads.py --apply
 
-# 3. Menjalankan di folder kustom tertentu
-python sort_downloads.py /path/ke/folder/kamu --apply
+# 3. Target folder custom
+python sort_downloads.py /path/ke/folder --apply
 ```

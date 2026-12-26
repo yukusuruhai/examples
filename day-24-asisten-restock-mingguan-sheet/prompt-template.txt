@@ -1,16 +1,29 @@
-Bantu aku menyusun rekomendasi restock minggu ini.
+Tugas: Aku ingin menyusun sistem rekomendasi restock mingguan di Google Sheets secara deterministic (rumus spreadsheet yang menghitung, bukan tebakan AI), lalu memakai AI untuk membaca hasilnya dan menyorot risiko belanja.
 
-DATA PENJUALAN (CSV, 4 minggu terakhir):
-[DATA_PENJUALAN]
+Struktur tab `Penjualan_4Minggu`:
+- Kolom A: SKU
+- Kolom B: Nama Barang
+- Kolom C: Terjual 4 Minggu (unit)
+- Kolom D: Stok Akhir (unit)
+- Kolom E: Harga Beli Supplier (Rp)
 
-WAKTU TUNGGU SUPPLIER: [LEAD_TIME_HARI] hari
-BATAS MODAL BELANJA MINGGU INI: [BATAS_MODAL]
+Parameter toko:
+- Lead time supplier: [LEAD_TIME_HARI] hari
+- Target buffer stok: 14 hari + lead time
+- Batas modal belanja minggu ini: [BATAS_MODAL]
 
-Langkah yang aku minta:
-1. Untuk setiap SKU, hitung rata-rata terjual per minggu dan sebutkan baris sumbernya.
-2. Hitung perkiraan stok habis dalam berapa hari: stok_akhir ÷ (rata-rata mingguan ÷ 7).
-3. Beri label: MENIPIS (habis sebelum barang dari supplier tiba), AMAN, atau LAMBAT (stok cukup lebih dari 4 minggu).
-4. Usulkan jumlah restock untuk yang MENIPIS supaya cukup untuk 2 minggu plus waktu tunggu, dan jangan melebihi batas modal.
-5. Tulis 3 angka yang paling penting aku cek ulang ke sheet asli.
+<sample_rows>
+[TEMPEL_5_SAMPAI_20_BARIS_CONTOH_CSV_ATAU_RINGKASAN_HASIL_RUMUS]
+</sample_rows>
 
-Format jawaban: tabel (SKU | Nama | Rata-rata/minggu | Hari sampai habis | Label | Usulan restock | Baris sumber), lalu daftar 'Perlu Dicek Manual' dan 'DATA KURANG' jika ada.
+Tolong hasilkan 2 bagian:
+1. FORMULA GOOGLE SHEETS (Deterministic — siap tempel di baris 2):
+   - Kolom F (`Rata_Harian`): rata-rata terjual per hari selama 28 hari.
+   - Kolom G (`Days_of_Cover`): perkiraan hari sampai stok habis (tangani pembagian nol memakai `IFERROR` / `IF`).
+   - Kolom H (`Status`): `MENIPIS` (< lead time), `LAMBAT` (0 terjual atau > 28 hari), selain itu `AMAN`.
+   - Kolom I (`Usulan_Qty`) & Kolom J (`Estimasi_Biaya`): jumlah beli untuk menutup target buffer + cek total belanja terhadap batas modal.
+2. REVIEW RISIKO & PRIORITAS (dari data di <sample_rows>):
+   - Tiga risiko paling perlu dicek pemilik sebelum PO dikirim (misal data 0 terjual tapi stok tinggi, atau SKU dengan modal paling besar).
+   - Bagian "Data Kurang / Janggal" jika ada baris yang tidak lengkap.
+
+Jangan menebak angka penjualan atau modal yang tidak ada di <sample_rows>.

@@ -1,15 +1,20 @@
-Berikut isi satu kolom dari spreadsheet-ku. Kolom ini berisi: [JENIS_DATA].
+Tugas: Kelompokkan variasi penulisan pada satu kolom spreadsheet di <column_values> menjadi tabel padanan (lookup table) CSV agar bisa dipakai di VLOOKUP/XLOOKUP setelah aku periksa.
 
-Aturan penamaan baku yang aku mau: [ATURAN_PENAMAAN]
+Konteks kolom: [JENIS_DATA: misal nama vendor / kota / kategori produk]
+Aturan penamaan baku: [ATURAN_PENAMAAN]
 
-Data (satu nilai per baris):
-[DATA_KOLOM]
+Aturan ketat:
+- Pertahankan setiap `nilai_asli` persis seperti di <column_values>, termasuk typo dan kapitalisasinya.
+- Dilarang menebak jika ragu (misal dua nama mirip yang mungkin entitas atau cabang berbeda): wajib beri status `PERLU_CEK` + alasan maksimal 10 kata.
+- Setiap nilai unik di <column_values> muncul tepat satu kali.
+- Output HANYA CSV valid + 1 baris komentar ringkasan di akhir (tanpa narasi panjang).
 
-Buatkan tabel padanan dalam format CSV dengan kolom:
+<column_values>
+[TEMPEL_NILAI_KOLOM_SATU_PER_BARIS]
+</column_values>
+
+Format CSV:
 nilai_asli,nama_baku,status,alasan
 
-- status diisi YAKIN atau PERLU_CEK
-- alasan diisi singkat, maksimal 10 kata, wajib untuk PERLU_CEK
-- setiap nilai asli yang unik muncul tepat satu kali
-
-Di baris paling akhir, tambahkan ringkasan: jumlah nilai asli unik, jumlah nama baku, jumlah PERLU_CEK.
+Catatan status: isi `YAKIN` atau `PERLU_CEK`.
+Baris terakhir (format komentar): `# ringkasan: unik=<N>, baku=<M>, perlu_cek=<K>`

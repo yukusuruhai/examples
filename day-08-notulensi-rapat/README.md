@@ -1,16 +1,13 @@
-# Otomasi Notulensi Rapat & Action Items (Day 8)
+# Modul #08: Pipeline Notulensi Rapat & Action Items (Prompt + Python CLI)
 
-Solusi untuk menghentikan kebiasaan menyalin catatan rapat yang berantakan ke lembar kerja berulang kali.
+Mengubah catatan rapat mentah atau transkrip audio menjadi notulensi terstruktur dengan PIC tunggal, deadline eksplisit, dan daftar keputusan yang dapat diverifikasi.
 
-## Isi Folder:
-1. `prompt-notulensi.md`: Template prompt lengkap yang bisa langsung disalin ke ChatGPT, Claude, atau Gemini.
-2. `extract_meeting_notes.py`: Skrip CLI Python untuk memproses file catatan rapat lokal.
+## Isi Folder
+1. `prompt-notulensi.md` — Template prompt terstruktur dengan pemisah `<meeting_notes>` dan aturan eksplisit saat PIC/deadline belum diputuskan.
+2. `extract_meeting_notes.py` — Script CLI Python untuk memproses file catatan rapat lokal.
 
-## Cara Menggunakan Skrip:
+## Cara Menjalankan Script
 ```bash
-# Menjalankan demonstrasi langsung
 python extract_meeting_notes.py
-
-# Atau proses file catatan rapat sendiri
 python extract_meeting_notes.py catatan_rapat.txt
 ```

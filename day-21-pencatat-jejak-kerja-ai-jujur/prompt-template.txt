@@ -1,12 +1,17 @@
-Bantu aku mencatat jejak kerja AI untuk tugas berikut.
+Tugas: Susun entri AI Work Log internal yang ringkas untuk mendokumentasikan batas kerja mesin vs verifikasi manusia pada tugas berikut.
 
-Tanggal: [TANGGAL]
-Tugas: [TUGAS]
-Apa yang dikerjakan AI: [PERAN_AI]
-Apa yang aku kerjakan/ubah sendiri: [SUNTINGAN_MANUSIA]
-Tempat hasil ini dibagikan: [KANAL_PUBLIKASI]
+Konteks:
+- Tanggal: [TANGGAL]
+- Tugas / Deliverable: [NAMA_TUGAS]
 
-Hasilkan tiga bagian:
-1. LOG: tepat satu baris dengan format `TANGGAL | TUGAS | AI: ... | Manusia: ...` (maksimal 160 karakter).
-2. LABEL: satu kalimat keterbukaan yang jujur dan hangat untuk [KANAL_PUBLIKASI] (maksimal 120 karakter).
-3. CEK: daftar maksimal 3 hal yang sebaiknya aku verifikasi ulang sebelum dibagikan, berdasarkan peran AI di atas.
+<work_notes>
+Peran AI: [APA_YANG_DIKERJAKAN_AI]
+Suntingan & keputusan manusia: [APA_YANG_DIUBAH_DAN_DICEK_SENDIRI]
+Sumber data acuan: [FILE_ATAU_REFERENSI_ASLI]
+</work_notes>
+
+Format output:
+1. Baris log siap tempel ke spreadsheet/Markdown:
+   `TANGGAL | TUGAS | AI: ... | MANUSIA: ... | STATUS: VERIFIED/DRAFT` (maksimal 180 karakter).
+2. Checklist verifikasi 3 poin spesifik yang wajib dicek sebelum deliverable ini diarsipkan atau dikirim.
+3. Bagian yang masih perlu jejak bukti tambahan (jika ada).

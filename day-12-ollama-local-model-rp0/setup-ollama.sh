@@ -1,26 +1,23 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-echo "=== Setup Model Lokal 8B Rp0 via Ollama (YukSuruhAI Day 12) ==="
+MODEL_NAME="${1:-qwen2.5:7b}"
 
-# 1. Deteksi apakah Ollama sudah terpasang
-if ! command -v ollama &> /dev/null; then
-    echo "📦 Mengunduh dan memasang Ollama..."
-    curl -fsSL https://ollama.com/install.sh | sh
+echo "=== Setup Local Model via Ollama (YukSuruhAI Modul #12) ==="
+
+if ! command -v ollama >/dev/null 2>&1; then
+  echo "Installing Ollama..."
+  curl -fsSL https://ollama.com/install.sh | sh
 else
-    echo "✅ Ollama sudah terpasang di sistem."
+  echo "Ollama already installed."
 fi
 
-# 2. Tarik model open-weights yang efisien di GPU consumer / laptop
-# DeepSeek-R1 8B (penalaran) atau Qwen 2.5 7B (instruksi cepat)
-MODEL_NAME=${1:-"deepseek-r1:8b"}
-
-echo "📥 Mengunduh model: $MODEL_NAME..."
-ollama pull "$MODEL_NAME"
+echo "Pulling model: ${MODEL_NAME}..."
+ollama pull "${MODEL_NAME}"
 
 echo ""
-echo "🚀 Pengujian cepat model lokal:"
-ollama run "$MODEL_NAME" "Sapa rekan-rekan komunitas YukSuruhAI dalam 1 kalimat ramah!"
+echo "Quick health check:"
+ollama run "${MODEL_NAME}" "Jawab dalam 1 kalimat singkat: Ollama lokal siap dipakai."
 
 echo ""
-echo "✅ Siap digunakan! Endpoint lokal: http://localhost:11434"
+echo "Ready. Local REST endpoint: http://localhost:11434"

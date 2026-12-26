@@ -1,16 +1,22 @@
-Aku ingin melakukan retro mingguan untuk alur otomasi [NAMA_ALUR].
+Tugas: Bantu aku menyusun retrospective mingguan untuk workflow otomasi [NAMA_WORKFLOW] berdasarkan ringkasan log lokal di <log_summary>.
 
-Ringkasan log minggu ini (hasil perintah lokal):
-[RINGKASAN_LOG]
+Waktu perbaikan yang tersedia minggu depan: [WAKTU_TERSEDIA]
 
-Catatan pribadiku tentang minggu ini:
-[CATATAN_PRIBADI]
+Aturan:
+- Gunakan hanya angka yang muncul di <log_summary> (jangan mengarang persentase jika total tidak tersedia).
+- Pisahkan secara eksplisit antara fakta yang terbukti di log dan dugaan penyebab.
 
-Waktu yang aku punya untuk perbaikan minggu depan: [WAKTU_TERSEDIA]
+<log_summary>
+[TEMPEL_OUTPUT_RINGKASAN_LOG_LOKAL]
+</log_summary>
 
-Tolong susun retro dengan format berikut:
-1. Gambaran Jujur: total panggilan, jumlah gagal, dan persentase gagal (hitung hanya dari data di atas).
-2. Pola Error: kelompokkan error dari yang paling sering, lengkap dengan dugaan penyebab (tandai jelas mana fakta dan mana dugaan).
-3. Yang Sudah Berjalan Baik: minimal satu hal yang layak dipertahankan.
-4. Satu Perbaikan Prioritas: satu langkah konkret yang muat dalam [WAKTU_TERSEDIA], beserta cara mengecek bahwa perbaikannya berhasil di log minggu depan.
-5. Cerita untuk Komunitas: draf 3 kalimat yang bisa aku bagikan ke grup belajar, berisi angka, pola, dan perbaikan yang aku pilih.
+<personal_notes>
+[CATATAN_KENDALA_MINGGU_INI]
+</personal_notes>
+
+Format output:
+1. Gambaran objektif: total run, jumlah gagal, dan jenis error terbanyak (hanya dari <log_summary>).
+2. Pola error: urutkan dari yang paling sering, pisahkan label [FAKTA] vs [DUGAAN].
+3. Hal yang sudah stabil dan layak dipertahankan.
+4. Satu perbaikan prioritas yang muat dalam [WAKTU_TERSEDIA], lengkap dengan cara mengecek keberhasilannya di log minggu depan.
+5. Ringkasan 3 kalimat untuk catatan tim atau diskusi komunitas.
