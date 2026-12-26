@@ -1,7 +1,7 @@
-# Persiapan Kerja Senin: 7 Template Prompt & SOP Spreadsheet Bebas Lembur (Day 14)
+# Modul #14: Paket Persiapan Senin — 7 Prompt & SOP Spreadsheet
 
-Paket lengkap yang diposting pada evaluasi akhir pekan untuk memastikan hari Senin diawali dengan kepala dingin dan produktif.
+Paket rutinitas Minggu sore / Senin pagi untuk merapikan backlog, menyusun formula spreadsheet deterministic, dan memulai pekan kerja tanpa lembur berulang.
 
-## Isi Folder:
-1. `7-prompt-eksekusi-mandiri.md`: Tujuh prompt mandiri untuk notulensi, kas, negosiasi deadline, pembersihan data, triase email, ringkasan regulasi, dan checklist delegasi.
-2. `SOP-Spreadsheet-Bebas-Lembur.md`: Standar operasional mengelola tabel Google Sheets/Excel agar bebas dari formula patah dan lembur akhir pekan.
+## Isi Folder
+1. `7-prompt-eksekusi-mandiri.md` — Tujuh prompt siap pakai untuk standup rollup, formula rekap kas, negosiasi deadline, normalisasi rumus spreadsheet, inbox triage, ringkasan kebijakan, dan handover delegasi.
+2. `SOP-Spreadsheet-Bebas-Lembur.md` — Standar struktur tabel satu-entitas agar rumus spreadsheet tidak mudah rusak.

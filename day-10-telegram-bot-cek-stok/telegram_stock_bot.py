@@ -39,7 +39,7 @@ def query_stock_from_sheets(sku: str) -> dict:
 def format_stock_response(query_result: dict, sku: str) -> str:
     """Format pesan balasan ramah pelanggan khas Indonesia."""
     if not query_result.get("found"):
-        return f"🌱 Maaf kak, produk dengan kode `{sku.upper()}` belum terdaftar di stok kami. Coba pastikan lagi kode produknya ya!"
+        return f"Maaf Kak, produk dengan kode `{sku.upper()}` belum terdaftar di data stok toko. Coba cek ulang kode SKU-nya ya."
 
     item = query_result["item"]
     stok = item.get("stok", 0)
@@ -48,19 +48,19 @@ def format_stock_response(query_result: dict, sku: str) -> str:
 
     if stok > 0:
         return (
-            f"✅ *Stok Tersedia!*\n\n"
-            f"📦 *Produk:* {nama}\n"
-            f"🏷 *Kode SKU:* `{sku.upper()}`\n"
-            f"📊 *Sisa Stok:* {stok} unit\n"
-            f"💰 *Harga:* Rp {harga:,}\n\n"
-            f"Mau dibantu order sekarang kak? Silakan kirim alamat dan jumlah pesanan ya 🌱"
+            f"*Stok Tersedia*\n\n"
+            f"- *Produk:* {nama}\n"
+            f"- *Kode SKU:* `{sku.upper()}`\n"
+            f"- *Sisa Stok:* {stok} unit\n"
+            f"- *Harga:* Rp {harga:,}\n\n"
+            f"Mau dibantu order sekarang Kak? Kirim alamat dan jumlah pesanannya ya."
         )
     else:
         return (
-            f"⚠️ *Stok Sedang Kosong*\n\n"
-            f"📦 *Produk:* {nama}\n"
-            f"🏷 *Kode SKU:* `{sku.upper()}`\n"
-            f"Mohon maaf kak, stok untuk varian ini saat ini sedang habis. Perkiraan restock 3-5 hari ke depan ya! 🌱"
+            f"*Stok Sedang Kosong*\n\n"
+            f"- *Produk:* {nama}\n"
+            f"- *Kode SKU:* `{sku.upper()}`\n"
+            f"Mohon maaf Kak, stok varian ini sedang habis. Perkiraan restock 3-5 hari ke depan."
         )
 
 def main():

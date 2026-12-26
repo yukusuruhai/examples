@@ -34,19 +34,19 @@ def extract_structured_meeting_mock(text: str) -> str:
     ]
     
     output = []
-    output.append("# 📋 Notulensi Rapat Tim")
-    output.append(f"\n## 🎯 Ringkasan Eksekutif\n{summary}\n")
-    output.append("## 📌 Keputusan Disepakati:")
+    output.append("# Notulensi Rapat Tim")
+    output.append(f"\n## Ringkasan Eksekutif\n{summary}\n")
+    output.append("## Keputusan Disepakati")
     for d in decisions:
         output.append(f"- {d}")
     
-    output.append("\n## ✅ Tabel Action Items (PIC & Deadline):")
+    output.append("\n## Action Items (PIC & Deadline)")
     output.append("| No | Tugas / Pekerjaan | Penanggung Jawab (PIC) | Tenggat Waktu |")
     output.append("|:---|:---|:---|:---|")
     for idx, (tugas, pic, dl) in enumerate(actions, start=1):
         output.append(f"| {idx} | {tugas} | {pic} | {dl} |")
     
-    output.append("\n## ⚠️ Hal Tertunda (Parking Lot):")
+    output.append("\n## Hal Tertunda (Parking Lot)")
     output.append("- Evaluasi sewa ruang kantor baru (menunggu laporan budget Q1).")
     
     return "\n".join(output)

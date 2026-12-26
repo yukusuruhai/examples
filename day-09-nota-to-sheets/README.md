@@ -1,18 +1,14 @@
-# Ubah Foto Nota & Kwitansi Jadi Laporan Kas Google Sheets (Day 9)
+# Modul #09: Ekstraksi Foto Nota & Struk ke Google Sheets
 
-Otomasi pencatatan pembukuan dan kas operasional langsung dari foto struk belanja menggunakan AI Vision dan Google Sheets.
+Workflow pencatatan pengeluaran operasional dari foto struk belanja ke Google Sheets menggunakan Vision LLM + Google Apps Script webhook (`Code.gs`), dengan cek verifikasi total secara deterministic di spreadsheet.
 
-## Komponen:
-1. `prompt-ocr-nota.md`: Prompt instruksi untuk AI Vision membaca foto struk.
-2. `Code.gs`: Kode Google Apps Script webhook yang otomatis menambahkan baris baru ke tabel Google Sheets Anda.
+## Isi Folder
+1. `prompt-ocr-nota.md` — Prompt Vision LLM untuk ekstraksi struk ke strict JSON schema dengan aturan `null` bila angka buram.
+2. `Code.gs` — Google Apps Script webhook untuk menulis baris transaksi ke Google Sheets.
 
-## Cara Pemasangan (5 Menit):
-1. Buka Google Sheets baru.
-2. Klik menu **Extensions** (Ekstensi) ➔ **Apps Script**.
-3. Salin isi `Code.gs` ke editor, lalu klik simpan (Save).
-4. Klik **Deploy** ➔ **New deployment** (Penerapan baru).
-5. Pilih jenis **Web app**:
-   - Execute as: *Me (email Anda)*
-   - Who has access: *Anyone* (Siapa saja)
-6. Salin URL Web App yang dihasilkan.
-7. Saat Anda atau bot AI mengirim JSON hasil pembacaan nota ke URL tersebut (via HTTP POST), data transaksi otomatis tercatat rapi di Google Sheets tanpa koding server sendiri!
+## Cara Pemasangan (5 Menit)
+1. Buat Google Sheets baru dengan kolom transaksi.
+2. Buka **Extensions -> Apps Script**, salin isi `Code.gs`, lalu simpan.
+3. Pilih **Deploy -> New deployment -> Web app** (`Execute as: Me`, sesuaikan akses deployment).
+4. Salin URL Web App untuk menerima HTTP POST JSON dari workflow ekstraksi nota.
+5. Di Google Sheets, pasang kolom formula validasi `=SUM(subtotal_items)+pajak=total_akhir` agar setiap selisih hasil OCR langsung tertangkap sebelum masuk rekap kas.

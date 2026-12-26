@@ -1,8 +1,15 @@
-Aku bekerja sebagai [PEKERJAAN]. Tugas yang paling menguras tenagaku setiap minggu adalah: [TUGAS_MELELAHKAN]. Alat yang aku punya saat ini: [ALAT_TERSEDIA]. Waktu luang untuk belajar per hari: [WAKTU_HARIAN].
+Aku ingin menyusun rencana latihan AI selama 7 hari untuk satu pekerjaan spesifik, dengan biaya Rp0 dan batas keamanan data yang jelas.
 
-Tolong bantu aku dengan langkah berikut:
-1. Klasifikasikan sensitivitas data dalam tugas ini (SENSITIF / UMUM) beserta alasan singkat, lalu rekomendasikan jalurnya: model lokal di laptop atau layanan AI gratis.
-2. Pecah tugas ini menjadi 7 latihan harian kecil (Hari 1 sampai Hari 7) yang makin meningkat, masing-masing selesai dalam [WAKTU_HARIAN].
-3. Untuk setiap hari, tuliskan satu prompt latihan siap salin dalam bahasa Indonesia.
-4. Buatkan header tabel sheet untuk log belajar dengan kolom: Hari | Tugas | Prompt Dipakai | Jalur (Lokal/Cloud) | Hasil Singkat | Menit Dihemat | Perlu Koreksi? (Ya/Tidak) | Catatan.
-5. Tutup dengan 3 tanda jujur bahwa AI BELUM cocok untuk tugas ini, supaya aku tahu kapan harus tetap mengerjakannya secara manual.
+Konteks:
+- Pekerjaan / peran: [PEKERJAAN]
+- Satu tugas rutin paling menyita waktu: [TUGAS_MELELAHKAN]
+- Perangkat & tools yang sudah ada: [TOOLS_TERSEDIA]
+- Waktu latihan per hari: [WAKTU_HARIAN]
+
+Tolong susun 5 bagian:
+1. Klasifikasi sensitivitas data tugas ini (`SENSITIF` / `UMUM`) + alasan singkat, lalu rekomendasi jalur yang aman (local model via Ollama atau layanan cloud gratis setelah data di-anonymize).
+2. Rencana 7 hari bertahap (Hari 1 sampai Hari 7) yang masing-masing selesai dalam [WAKTU_HARIAN].
+3. Satu prompt latihan siap pakai dalam bahasa Indonesia untuk tiap hari (menggunakan pemisah `<input_data>`).
+4. Header tabel Google Sheets untuk log evaluasi pribadi:
+   `Hari | Tugas | Prompt Dipakai | Jalur (Local/Cloud) | Hasil | Menit Dihemat | Perlu Koreksi? | Catatan`
+5. Tiga tanda jujur bahwa tugas ini SEBAIKNYA tidak memakai AI dan lebih cepat diselesaikan dengan spreadsheet atau alur manual.

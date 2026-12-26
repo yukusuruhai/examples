@@ -1,6 +1,6 @@
-# Modul 04: Mengunci AI Bisnis Anti-Halusinasi 🌱
+# Modul #04: Kontrak Fakta Toko Online (CS Anti-Halusinasi)
 
-Mencegah AI mengarang harga diskon, stok barang, atau kebijakan retur yang merugikan usaha.
+System prompt siap pakai untuk mengunci AI customer service agar hanya menjawab berdasarkan katalog harga, stok, dan kebijakan resmi toko—serta otomatis eskalasi ke admin manusia saat pertanyaan berada di luar data.
 
 ## Isi Folder
-- `prompt-kontrak-fakta-toko.md` — System instruction dan template prompt untuk mengunci jawaban AI pada tabel data toko.
+- `prompt-kontrak-fakta-toko.md` — System instruction lengkap dengan pemisah untrusted input (`<customer_message>`) dan aturan eskalasi.

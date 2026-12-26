@@ -1,12 +1,12 @@
-# Output JSON Tanpa Patah: Schema Validation & Pydantic / Zod (Day 11)
+# Modul #11: Output JSON Tanpa Patah — Schema Validation (Pydantic & Zod)
 
-Banyak software engineer mengeluhkan respons AI yang format JSON-nya sering patah (broken json), format berubah-ubah, atau tipe data halusinasi saat dipasang di production.
+Mengunci output LLM ke runtime schema validation agar integrasi production tidak rusak oleh format JSON patah, field hilang, atau tipe data yang melenceng.
 
-Solusi industri: **Constrained Decoding & Runtime Schema Validation**.
-- Di ekosistem Python: Gunakan **Pydantic V2** (`schema_validation.py`).
-- Di ekosistem TypeScript / Node: Gunakan **Zod** (`schema_validation.ts`).
+## Pola Industri: Structured Outputs + Runtime Validation
+- **Python:** Pydantic V2 (`schema_validation.py`)
+- **TypeScript / Node.js:** Zod (`schema_validation.ts`)
 
-## Keuntungan:
-1. Menjamin output model AI 100% *type-safe* sebelum dieksekusi ke database.
-2. Mencegah kerentanan *token explosion* akibat loop retry tak berujung.
-3. Memberikan pesan error deterministik jika AI menyimpang dari format yang diminta.
+## Manfaat Utama
+1. Menjamin payload LLM 100% type-safe sebelum menyentuh database atau API downstream.
+2. Mencegah token explosion akibat retry loop tak berujung.
+3. Memberikan error deterministic yang mudah diuji dengan unit test.

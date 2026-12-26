@@ -1,18 +1,14 @@
-# Arsitektur Rp0 di Laptop Sendiri: Menjalankan Model Lokal 8B via Ollama (Day 12)
+# Modul #12: Local Model Rp0 via Ollama & Dual-Tier Routing
 
-Kenapa harus membayar ratusan ribu hingga jutaan rupiah per bulan jika tugas merangkum dokumen dan klasifikasi teks internal bisa dijalankan gratis di GPU laptop sendiri?
+Menjalankan local open-weights LLM di laptop/PC sendiri via **Ollama** untuk dokumen internal sensitif (0 byte cloud egress, biaya token Rp0), dipadukan dengan dual-tier routing ke cloud frontier model hanya saat kompleksitas penalaran membutuhkannya.
 
-## The Hybrid Stack
-- **Data Rahasia / Dokumen Kantor:** Diproses 100% lokal di mesin sendiri menggunakan model open-weights (DeepSeek-R1 8B atau Qwen 2.5 7B) via **Ollama**.
-- **Tugas Penalaran Kompleks:** Diteruskan secara terfilter ke cloud inference (DeepSeek-V3 / Claude) via router cerdas.
+## Dual-Tier Stack
+- **Tier 1 — Local (Ollama):** Klasifikasi teks, ekstraksi dokumen internal, dan draf ringkas memakai local model 7B–14B (misal Qwen, Gemma, Llama, atau DeepSeek family sesuai kapasitas RAM/VRAM).
+- **Tier 2 — Cloud Fallback:** Tugas penalaran kompleks yang sudah dibersihkan dari data PII/rahasia.
 
-## Cara Menggunakan:
-1. Pasang Ollama & tarik model:
-   ```bash
-   chmod +x setup-ollama.sh
-   ./setup-ollama.sh
-   ```
-2. Jalankan router pengujian:
-   ```bash
-   python local_router.py
-   ```
+## Cara Menjalankan
+```bash
+chmod +x setup-ollama.sh
+./setup-ollama.sh qwen2.5:7b   # atau ganti dengan model Ollama pilihanmu
+python local_router.py
+```

@@ -1,12 +1,20 @@
-Aku bekerja sebagai [PERAN]. Minggu ini kapasitas efektifku sekitar [KAPASITAS_JAM] jam untuk pekerjaan fokus.
+Tugas: Bantu aku memilah tumpukan backlog minggu lalu menjadi maksimal 3 prioritas yang muat dalam kapasitas nyataku minggu ini. Keputusan akhir tetap di tanganku.
 
-Berikut sisa tugas dari minggu lalu (satu baris per tugas):
-[DAFTAR_TUGAS]
+Konteks:
+- Peran: [PERAN]
+- Kapasitas kerja fokus minggu ini: [KAPASITAS_JAM] jam
 
-Tolong lakukan ini:
-1. Kelompokkan setiap tugas ke dalam salah satu kategori: LANJUT (penting & harus aku sendiri), DELEGASI (bisa dikerjakan orang lain), atau LEPAS (sudah tidak relevan / dampaknya kecil). Beri alasan 1 kalimat per tugas.
-2. Beri estimasi kasar jam untuk tugas di kategori LANJUT.
-3. Usulkan maksimal 3 KANDIDAT prioritas yang muat dalam kapasitasku, beserta alasannya.
-4. Tulis 1 pertanyaan klarifikasi jika ada tugas yang ambigu.
+<backlog_tasks>
+[TEMPEL_DAFTAR_TUGAS_SATU_BARIS_PER_TUGAS]
+</backlog_tasks>
 
-Format output sebagai tabel dengan kolom: Tugas | Kategori | Alasan | Estimasi Jam, supaya bisa langsung aku tempel ke Sheet. Ingat: keputusan akhir tetap di aku.
+Aturan:
+- Kelompokkan tiap tugas ke tepat satu kategori: `LANJUT` (harus aku kerjakan), `DELEGASI` (bisa diserahkan ke orang lain), atau `LEPAS` (dampak kecil / tidak lagi relevan), masing-masing dengan alasan 1 kalimat.
+- Beri estimasi kasar jam hanya untuk tugas `LANJUT`.
+- Jika total jam `LANJUT` melebihi [KAPASITAS_JAM], sebutkan jujur dan pilih maksimal 3 kandidat prioritas utama yang benar-benar muat.
+- Jika ada tugas yang terlalu kabur, tulis maksimal 2 pertanyaan klarifikasi.
+
+Format output:
+1. Tabel siap tempel ke Google Sheets: `Tugas | Kategori | Alasan | Estimasi Jam`
+2. Tiga kandidat prioritas utama minggu ini + alasan pemilihannya.
+3. Tugas yang perlu diklarifikasi (jika ada).

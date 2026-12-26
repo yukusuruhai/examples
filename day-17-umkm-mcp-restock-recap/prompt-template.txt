@@ -1,14 +1,15 @@
-Baca file stok [FILE_STOK] dan file penjualan [FILE_PENJUALAN] dari folder yang sudah terhubung.
+Tugas: Hubungkan file stok [FILE_STOK] dan file penjualan [FILE_PENJUALAN] di folder MCP read-only, lalu buat script Python deterministic untuk menghitung prioritas restock—jangan menghitung angka pembagian secara manual di teks.
 
-Tugas:
-1. Hitung rata-rata penjualan harian per barang selama [PERIODE_HARI] hari terakhir.
-2. Hitung perkiraan hari sampai stok habis (stok saat ini ÷ rata-rata harian).
-3. Tandai barang yang perkiraan habisnya kurang dari [LEAD_TIME_HARI] hari sebagai PRIORITAS PESAN.
-4. Tandai barang yang tidak terjual sama sekali di periode tersebut sebagai STOK LAMBAT.
+Parameter toko:
+- Periode analisis: [PERIODE_HARI] hari terakhir
+- Lead time supplier: [LEAD_TIME_HARI] hari
 
-Format jawaban:
-- Tabel: Nama Barang | Stok | Rata-rata/Hari | Perkiraan Habis (hari) | Status | Sumber (file:baris)
-- Ringkasan 3 kalimat untuk pemilik toko.
-- Daftar data yang hilang atau janggal (kalau ada).
-
-Jangan menebak angka yang tidak ada di file.
+Langkah yang aku minta:
+1. Baca header dan 5 baris contoh pertama dari [FILE_STOK] dan [FILE_PENJUALAN] via MCP read-only untuk memverifikasi nama kolom dan format angka/tanggal.
+2. Tulis script Python ringkas (stdlib only: csv, pathlib) yang menghitung secara deterministic:
+   - Rata-rata penjualan harian per SKU.
+   - Days of cover (`stok_saat_ini / rata_rata_harian`).
+   - Status: `PRIORITAS_PESAN` (< lead time), `AMAN`, atau `STOK_LAMBAT` (0 terjual di periode ini).
+   - Output CSV/tabel lengkap dengan referensi `[nama_file:nomor_baris]`.
+3. Sebutkan data anomali yang terlihat dari 5 baris contoh (misal SKU duplikat, stok negatif, atau kolom kosong).
+4. Setelah aku menjalankan script dan menempelkan outputnya, bantu rangkum 3 kalimat prioritas untuk pemilik toko.

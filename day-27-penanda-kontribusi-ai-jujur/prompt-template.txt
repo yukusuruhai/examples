@@ -1,15 +1,18 @@
-Aku baru menyelesaikan pekerjaan berikut dan ingin mencatat kontribusi AI secara jujur.
+Tugas: Susun kalimat pengungkapan penggunaan AI (AI disclosure statement) yang jujur, ringkas, dan tidak defensif untuk audiens eksternal atau atasan.
 
-Jenis pekerjaan: [JENIS_PEKERJAAN]
-Tanggal: [TANGGAL]
+Konteks:
+- Deliverable / konten: [JENIS_DELIVERABLE]
+- Target audiens: [AUDIENS: misal klien / atasan / pembaca blog / media sosial]
 
-Catatan proses kerjaku (apa yang aku minta ke AI, apa yang aku ubah, apa yang aku cek):
-[CATATAN_PROSES]
+<process_notes>
+Bagian yang dibantu AI: [PERAN_AI]
+Bagian yang dicek, disunting, dan diputuskan manusia: [PERAN_MANUSIA]
+</process_notes>
 
-Audiens yang akan membaca hasilnya: [AUDIENS]
-
-Tolong buatkan:
-1. Satu baris CSV dengan format: tanggal,pekerjaan,bagian_ai,bagian_aku,status_verifikasi
-2. Tabel singkat 2 kolom: 'Dikerjakan AI' dan 'Diputuskan/Dicek Manusia'
-3. Satu kalimat pengungkapan (maksimal 25 kata) yang cocok untuk audiens di atas, jujur, tidak defensif, dan tidak berlebihan
-4. Daftar bagian yang 'BELUM JELAS' beserta satu pertanyaan klarifikasi, jika ada
+Tolong hasilkan:
+1. Tiga variasi disclosure statement sesuai panjang kanal:
+   - Ultra-singkat (maksimal 15 kata, cocok untuk footnote / caption).
+   - Standar (maksimal 30 kata, cocok untuk email / proposal / laporan).
+   - Transparan penuh (2 kalimat, cocok untuk publikasi atau dokumen klien).
+2. Tabel ringkas 2 kolom: `Peran AI` vs `Verifikasi & Keputusan Manusia`.
+3. Peringatan jika ada bagian di <process_notes> yang masih terdengar seperti mengklaim hasil AI mentah tanpa verifikasi manusia.

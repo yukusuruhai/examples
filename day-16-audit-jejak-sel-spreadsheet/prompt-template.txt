@@ -1,9 +1,16 @@
-Berikut adalah data tabel dari spreadsheet kerja kita:
-"""
-[DATA_TABEL_SHEET]
-"""
+Tugas: Susun ringkasan laporan dari data spreadsheet di <input_data> dengan rujukan sel/baris sumber yang dapat diaudit.
 
-Tolong buatkan ringkasan laporan dengan aturan ketat:
-1. Setiap angka WAJIB diikuti rujukan baris/kolom aslinya dalam tanda kurung siku, contoh: Rp 12.500.000 [Baris 4, Kolom Omzet].
-2. Jika ada pertanyaan yang angkanya tidak tersedia di tabel, tulis dengan jujur: [BELUM ADA DI TABEL — JANGAN DITEBAK].
-3. Buat 1 baris log ringkas di akhir dalam format: TANGGAL | TOPIK | SEL_RUJUKAN | STATUS_VERIFIKASI.
+Aturan ketat:
+- Setiap angka di ringkasan WAJIB diikuti rujukan sumber dalam kurung siku, contoh: Rp 12.500.000 [Baris 4, Kolom Omzet].
+- Jangan menghitung ulang angka baru di luar yang tertulis di tabel; jika butuh agregasi, minta rumus Google Sheets daripada menebak total.
+- Jika informasi yang ditanyakan tidak tersedia di <input_data>, tulis: [TIDAK ADA DI TABEL].
+
+<input_data>
+[DATA_TABEL_SPREADSHEET_DENGAN_NOMOR_BARIS]
+</input_data>
+
+Format output:
+1. Ringkasan laporan (maksimal 5 bullet, seluruh angka ber-rujukan sel).
+2. Daftar data yang kosong atau tidak konsisten.
+3. Satu baris audit log siap simpan:
+   `TANGGAL | TOPIK | SEL_RUJUKAN | STATUS_VERIFIKASI`
